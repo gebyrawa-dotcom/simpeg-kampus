@@ -1,0 +1,672 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #fdf6ec;
+    color: #4a2c3a;
+    line-height: 1.5;
+}
+
+/* Layout Utama */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #8c3558;
+    color: #ffffff;
+    padding: 28px 20px;
+    flex-shrink: 0;
+}
+
+.brand {
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand h2 {
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #ffd6e3;
+    margin-top: 4px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    color: #fbe3ea;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #e0719a;
+    color: #ffffff;
+}
+
+/* Area Konten */
+.main-content {
+    flex: 1;
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.print-only-header,
+.print-only-footer {
+    display: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ecd6c4;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #4a2c3a;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #7a5565;
+    margin-top: 4px;
+}
+
+.admin-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge-role {
+    background-color: #fde2ea;
+    color: #a73b63;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-print-main {
+    background-color: #8c3558;
+    color: #ffffff;
+    border: 1px solid #8c3558;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-print-main:hover {
+    background-color: #a73b63;
+}
+
+.btn-print {
+    background-color: #fff0f5;
+    color: #c2467a;
+    border: 1px solid #f4b6c9;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-print:hover {
+    background-color: #fde2ea;
+}
+
+.btn-secondary {
+    background-color: #fffdfa;
+    color: #8c3558;
+    border: 1px solid #f4b6c9;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #fff0f5;
+}
+
+.btn-file-label {
+    display: inline-block;
+}
+
+/* Kartu Statistik */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff9f2;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #f0e0d0;
+    border-left: 4px solid #e0719a;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #7a5565;
+    font-weight: 600;
+}
+
+.card .number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4a2c3a;
+    margin: 8px 0 4px;
+}
+
+.card .meta {
+    font-size: 12px;
+    color: #94707f;
+}
+
+/* Panel & Tabel */
+.panel {
+    background-color: #fffdfa;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #f0e0d0;
+    box-shadow: 0 2px 6px rgba(140, 53, 88, 0.08);
+    margin-bottom: 28px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    color: #4a2c3a;
+}
+
+.panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sub-panel-title {
+    font-size: 16px;
+    color: #4a2c3a;
+    margin-bottom: 12px;
+}
+
+.tag {
+    background-color: #fbeadf;
+    color: #5e3d4b;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Form Admin Tambah Pegawai & Filter */
+.admin-form {
+    background-color: #fff9f2;
+    border: 1px solid #f0e0d0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.form-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.admin-form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.status-select-group {
+    min-width: 180px;
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.select-status-row {
+    padding: 6px 8px;
+    border: 1px solid #ecd6c4;
+    border-radius: 6px;
+    font-size: 13px;
+    background-color: #ffffff;
+    color: #4a2c3a;
+}
+
+.btn-hapus {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-hapus:hover {
+    background-color: #fecaca;
+}
+
+.btn-setuju {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-setuju:hover {
+    background-color: #bbf7d0;
+}
+
+.btn-tolak {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-tolak:hover {
+    background-color: #fecaca;
+}
+
+.aksi-cell {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.muted-sub {
+    color: #94707f;
+    font-size: 12px;
+}
+
+.empty-row {
+    text-align: center;
+    color: #94707f;
+    padding: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 1px solid #f0e0d0;
+    font-size: 14px;
+}
+
+th {
+    background-color: #fdeee4;
+    color: #5e3d4b;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #fff0f5;
+}
+
+/* Badge Status */
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.aktif {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status.cuti {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status.tugas {
+    background-color: #fce7f3;
+    color: #9d174d;
+}
+
+/* Form Cuti & Riwayat */
+.cuti-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.riwayat-cuti-wrap {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #f0e0d0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5e3d4b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #ecd6c4;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #4a2c3a;
+    background-color: #ffffff;
+}
+
+.form-group input[readonly] {
+    background-color: #fff9f2;
+    font-weight: 600;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e0719a;
+}
+
+.btn-submit {
+    align-self: flex-start;
+    background-color: #e0719a;
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #c2467a;
+}
+
+/* Pengumuman Internal */
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.notice-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #fff9f2;
+    border: 1px solid #f0e0d0;
+    border-left: 4px solid #8c3558;
+}
+
+.notice-date {
+    background-color: #fde2ea;
+    color: #a73b63;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.notice-item h4 {
+    font-size: 15px;
+    color: #4a2c3a;
+    margin-bottom: 4px;
+}
+
+.notice-item p {
+    font-size: 13px;
+    color: #7a5565;
+}
+
+/* Profil Pembuat & Deskripsi Sistem */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.info-box h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #8c3558;
+}
+
+.info-box p {
+    font-size: 14px;
+    color: #5e3d4b;
+    margin-bottom: 10px;
+}
+
+/* Pengaturan Khusus Saat Dicetak (Print / PDF) */
+@media print {
+    body {
+        background-color: #ffffff;
+        color: #000000;
+    }
+
+    .sidebar,
+    header,
+    .admin-form,
+    .filter-bar,
+    .cuti-form,
+    .btn-print,
+    .btn-print-main,
+    .no-print,
+    .print-hidden-section {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+    }
+
+    .main-content {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .print-only-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .print-only-header h2 {
+        font-size: 18px;
+        color: #8c3558;
+        margin-bottom: 4px;
+    }
+
+    .print-only-header p {
+        font-size: 12px;
+        color: #7a5565;
+        margin-bottom: 10px;
+    }
+
+    .print-only-header hr {
+        border: none;
+        border-top: 2px solid #8c3558;
+    }
+
+    .panel {
+        box-shadow: none;
+        border: 1px solid #ecd6c4;
+        padding: 16px;
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+    }
+
+    .riwayat-cuti-wrap {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    table {
+        min-width: 100%;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+        font-size: 12px;
+        border: 1px solid #ecd6c4;
+    }
+
+    .print-only-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 28px;
+        font-size: 12px;
+        color: #5e3d4b;
+        page-break-inside: avoid;
+    }
+
+    .print-signature {
+        text-align: center;
+        min-width: 220px;
+    }
+
+    .print-signature p:first-child {
+        margin-bottom: 54px;
+    }
+}
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 1000px) {
+    .form-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .cards,
+    .form-grid,
+    .form-grid-4,
+    .filter-bar,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMPEG Kampus - Sistem Informasi Kepegawaian</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- TAMBAHAN: gaya tombol Edit -->
+    <style>
+        .btn-edit {
+            background-color: #fff0f5;
+            color: #c2467a;
+            border: 1px solid #f4b6c9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn-edit:hover {
+            background-color: #fde2ea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigasi -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG</h2>
+                <p>Studi Kasus: Kepegawaian Kampus</p>
+            </div>
+            <nav id="sidebar-nav">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#pegawai">Data Pegawai</a>
+                <a href="#kehadiran">Rekap Kehadiran</a>
+                <a href="#cuti">Pengajuan Cuti</a>
+                <a href="#penggajian">Penggajian</a>
+                <a href="#jadwal">Jadwal Kerja</a>
+                <a href="#riwayat">Riwayat Jabatan</a>
+                <a href="#pengumuman">Pengumuman</a>
+                <a href="#profil">Profil Pembuat</a>
+            </nav>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <!-- Kop Cetak Resmi (Hanya muncul saat Print) -->
+            <div class="print-only-header">
+                <h2>LAPORAN SISTEM INFORMASI KEPEGAWAIAN KAMPUS (SIMPEG)</h2>
+                <p id="print-subtitle-doc">Dokumen Rekapitulasi Kepegawaian &bull; Dicetak oleh Admin</p>
+                <hr>
+            </div>
+
+            <header>
+                <div>
+                    <h1>Sistem Informasi Kepegawaian Kampus</h1>
+                    <p class="subtitle">Pengelolaan data dosen dan tenaga kependidikan (tendik)</p>
+                </div>
+                <div class="admin-controls">
+                    <span class="badge-role">Admin Aktif</span>
+                    <button type="button" id="btn-print-all" class="btn-print-main">Cetak Semua</button>
+                    <button type="button" id="btn-export-json" class="btn-secondary">Export JSON</button>
+                    <label for="input-import-json" class="btn-secondary btn-file-label">Import JSON</label>
+                    <input type="file" id="input-import-json" accept="application/json" hidden>
+                    <button type="button" id="btn-reset-data" class="btn-secondary">Reset Data Awal</button>
+                </div>
+            </header>
+
+            <!-- Ringkasan Statistik -->
+            <section id="dashboard" class="panel dashboard-panel">
+                <div class="panel-header">
+                    <h2>Ringkasan Statistik Kepegawaian</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Dashboard</span>
+                        <button type="button" class="btn-print" data-print-target="dashboard" data-print-title="Ringkasan Statistik Kepegawaian">Cetak</button>
+                    </div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Pegawai Terdaftar</h3>
+                        <p class="number" id="stat-total">5</p>
+                        <span class="meta">Data tabel pegawai aktif</span>
+                    </div>
+                    <div class="card">
+                        <h3>Pegawai Aktif</h3>
+                        <p class="number" id="stat-aktif">3</p>
+                        <span class="meta">Status aktif bertugas</span>
+                    </div>
+                    <div class="card">
+                        <h3>Cuti / Tugas Luar</h3>
+                        <p class="number" id="stat-nonaktif">2</p>
+                        <span class="meta">Sedang cuti atau tugas luar</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabel & Kontrol Admin Data Pegawai -->
+            <section id="pegawai" class="panel">
+                <div class="panel-header">
+                    <h2>Daftar Dosen &amp; Tenaga Kependidikan</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Panel Admin</span>
+                        <button type="button" class="btn-print" data-print-target="pegawai" data-print-title="Daftar Dosen & Tenaga Kependidikan">Cetak</button>
+                    </div>
+                </div>
+
+                <!-- Form Tambah Pegawai oleh Admin -->
+                <form id="form-tambah-pegawai" class="admin-form">
+                    <div class="form-grid-4">
+                        <div class="form-group">
+                            <label for="nidn-nip">NIDN / NIP</label>
+                            <input type="text" id="nidn-nip" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nama-lengkap">Nama Lengkap</label>
+                            <input type="text" id="nama-lengkap" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unit-prodi">Unit / Program Studi</label>
+                            <input type="text" id="unit-prodi" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jabatan">Jabatan Fungsional / Peran</label>
+                            <input type="text" id="jabatan" placeholder="Contoh:" required>
+                        </div>
+                    </div>
+                    <div class="admin-form-bottom">
+                        <div class="form-group status-select-group">
+                            <label for="status-pegawai">Status</label>
+                            <select id="status-pegawai">
+                                <option value="Aktif">Aktif</option>
+                                <option value="Cuti">Cuti</option>
+                                <option value="Tugas Luar">Tugas Luar</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">+ Tambah Pegawai</button>
+                    </div>
+                </form>
+
+                <!-- Pencarian & Filter Cepat -->
+                <div class="filter-bar">
+                    <div class="form-group filter-search">
+                        <label for="cari-pegawai">Cari Nama / NIDN / Unit</label>
+                        <input type="text" id="cari-pegawai" placeholder="Ketik kata kunci...">
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-status">Filter Status</label>
+                        <select id="filter-status">
+                            <option value="Semua">Semua Status</option>
+                            <option value="Aktif">Aktif</option>
+                            <option value="Cuti">Cuti</option>
+                            <option value="Tugas Luar">Tugas Luar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIDN / NIP</th>
+                                <th>Nama Lengkap</th>
+                                <th>Unit / Program Studi</th>
+                                <th>Jabatan Fungsional / Peran</th>
+                                <th>Status</th>
+                                <th class="no-print">Ubah Status</th>
+                                <th class="no-print">Aksi Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-pegawai"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Rekap Kehadiran -->
+            <section id="kehadiran" class="panel">
+                <div class="panel-header">
+                    <h2>Rekap Kehadiran Bulanan</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Periode Berjalan</span>
+                        <button type="button" class="btn-print" data-print-target="kehadiran" data-print-title="Rekap Kehadiran Bulanan">Cetak</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Hari Kerja</th>
+                                <th>Hadir</th>
+                                <th>Sakit / Izin</th>
+                                <th>Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Pedro Ballu, M.Kom</td>
+                                <td>22 Hari</td>
+                                <td>22 Hari</td>
+                                <td>0 Hari</td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Putry Gracia, S.Kom., M.Cs</td>
+                                <td>22 Hari</td>
+                                <td>21 Hari</td>
+                                <td>1 Hari</td>
+                                <td><strong>95,4%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Geby Rambu Awa, S.T</td>
+                                <td>22 Hari</td>
+                                <td>20 Hari</td>
+                                <td>2 Hari</td>
+                                <td><strong>90,9%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Form & Riwayat Pengajuan Cuti -->
+            <section id="cuti" class="panel">
+                <div class="panel-header">
+                    <h2>Form &amp; Riwayat Pengajuan Cuti Pegawai</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Administrasi HR</span>
+                        <button type="button" class="btn-print" data-print-target="cuti" data-print-title="Laporan Pengajuan & Riwayat Cuti Pegawai">Cetak</button>
+                    </div>
+                </div>
+                <form id="form-cuti" class="cuti-form" action="#" method="get">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nama-pegawai">Nama Pegawai</label>
+                            <input type="text" id="nama-pegawai" name="nama-pegawai" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unit-kerja">Unit / Program Studi</label>
+                            <input type="text" id="unit-kerja" name="unit-kerja" placeholder="Contoh: Teknologi Informasi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenis-cuti">Jenis Cuti</label>
+                            <select id="jenis-cuti" name="jenis-cuti">
+                                <option value="Cuti Tahunan">Cuti Tahunan</option>
+                                <option value="Cuti Sakit">Cuti Sakit</option>
+                                <option value="Cuti Alasan Penting">Cuti Alasan Penting</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggal-mulai">Tanggal Mulai</label>
+                            <input type="date" id="tanggal-mulai" name="tanggal-mulai" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggal-selesai">Tanggal Selesai</label>
+                            <input type="date" id="tanggal-selesai" name="tanggal-selesai" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="durasi-cuti">Perkiraan Durasi</label>
+                            <input type="text" id="durasi-cuti" value="0 Hari" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="keterangan">Alasan / Keterangan</label>
+                        <textarea id="keterangan" name="keterangan" rows="3" placeholder="Tuliskan alasan pengajuan cuti..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Pengajuan</button>
+                </form>
+
+                <div class="riwayat-cuti-wrap">
+                    <h3 class="sub-panel-title">Riwayat &amp; Persetujuan Cuti</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pegawai</th>
+                                    <th>Jenis Cuti</th>
+                                    <th>Periode</th>
+                                    <th>Durasi</th>
+                                    <th>Status</th>
+                                    <th class="no-print">Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-cuti"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rincian Gaji & Tunjangan Pegawai -->
+            <section id="penggajian" class="panel">
+                <div class="panel-header">
+                    <h2>Rincian Gaji &amp; Tunjangan</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Bulan Berjalan</span>
+                        <button type="button" class="btn-print" data-print-target="penggajian" data-print-title="Rincian Gaji & Tunjangan Pegawai">Cetak</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Gaji Pokok</th>
+                                <th>Tunjangan Jabatan</th>
+                                <th>Potongan</th>
+                                <th>Total Diterima</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Pedro Ballu, M.Kom</td>
+                                <td>Rp 4.500.000</td>
+                                <td>Rp 1.750.000</td>
+                                <td>Rp 250.000</td>
+                                <td><strong>Rp 6.000.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Putry Gracia, S.Kom., M.Cs</td>
+                                <td>Rp 3.800.000</td>
+                                <td>Rp 1.200.000</td>
+                                <td>Rp 200.000</td>
+                                <td><strong>Rp 4.800.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Odi Kase, S.E</td>
+                                <td>Rp 3.200.000</td>
+                                <td>Rp 850.000</td>
+                                <td>Rp 150.000</td>
+                                <td><strong>Rp 3.900.000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Jadwal Mengajar & Shift Kerja -->
+            <section id="jadwal" class="panel">
+                <div class="panel-header">
+                    <h2>Jadwal Mengajar &amp; Shift Layanan</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Senin &ndash; Jumat</span>
+                        <button type="button" class="btn-print" data-print-target="jadwal" data-print-title="Jadwal Mengajar & Shift Layanan">Cetak</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Pegawai</th>
+                                <th>Kegiatan / Mata Kuliah</th>
+                                <th>Ruang / Lokasi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Senin</td>
+                                <td>08:00 &ndash; 10:30</td>
+                                <td>Dr. Pedro Ballu, M.Kom</td>
+                                <td>Pemrograman Mobile (Kelas B)</td>
+                                <td>Lab Komputer 1</td>
+                            </tr>
+                            <tr>
+                                <td>Selasa</td>
+                                <td>10:30 &ndash; 13:00</td>
+                                <td>Putry Gracia, S.Kom., M.Cs</td>
+                                <td>Basis Data Lanjut</td>
+                                <td>Gedung Teknik R.204</td>
+                            </tr>
+                            <tr>
+                                <td>Rabu</td>
+                                <td>08:00 &ndash; 16:00</td>
+                                <td>Odi Kase, S.E</td>
+                                <td>Layanan KRS &amp; Surat Keterangan</td>
+                                <td>Loket Akademik</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Riwayat Jabatan & Pendidikan -->
+            <section id="riwayat" class="panel">
+                <div class="panel-header">
+                    <h2>Riwayat Pendidikan &amp; Jabatan</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Arsip Kepegawaian</span>
+                        <button type="button" class="btn-print" data-print-target="riwayat" data-print-title="Riwayat Pendidikan & Jabatan Pegawai">Cetak</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Pendidikan Terakhir</th>
+                                <th>Pangkat / Golongan</th>
+                                <th>Masa Kerja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Pedro Ballu, M.Kom</td>
+                                <td>S3 Ilmu Komputer</td>
+                                <td>Penata Tk. I / III.d</td>
+                                <td>8 Tahun</td>
+                            </tr>
+                            <tr>
+                                <td>Putry Gracia, S.Kom., M.Cs</td>
+                                <td>S2 Ilmu Komputer</td>
+                                <td>Penata Muda Tk. I / III.b</td>
+                                <td>5 Tahun</td>
+                            </tr>
+                            <tr>
+                                <td>Odi Kase, S.E</td>
+                                <td>S1 Ekonomi</td>
+                                <td>Penata Muda / III.a</td>
+                                <td>4 Tahun</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pengumuman Internal Kepegawaian -->
+            <section id="pengumuman" class="panel">
+                <div class="panel-header">
+                    <h2>Pengumuman Internal</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Informasi HR</span>
+                        <button type="button" class="btn-print" data-print-target="pengumuman" data-print-title="Pengumuman Internal Kepegawaian">Cetak</button>
+                    </div>
+                </div>
+                <div class="notice-list">
+                    <div class="notice-item">
+                        <span class="notice-date">05 Des 2026</span>
+                        <div>
+                            <h4>Batas Pengumpulan Laporan BKD &amp; Kinerja Semester</h4>
+                            <p>Seluruh dosen tetap dan tendik diharapkan melengkapi dokumen rekap kegiatan sebelum tanggal 5 Desember 2026.</p>
+                        </div>
+                    </div>
+                    <div class="notice-item">
+                        <span class="notice-date">12 Des 2026</span>
+                        <div>
+                            <h4>Jadwal Pengajuan Cuti Tahunan Akhir Tahun</h4>
+                            <p>Pengajuan cuti periode libur akhir tahun diproses maksimal 3 hari kerja melalui bagian kepegawaian.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profil Pembuat & Deskripsi Sistem -->
+            <section id="profil" class="panel">
+                <div class="panel-header">
+                    <h2>Profil Pembuat &amp; Arsitektur Sistem</h2>
+                    <div class="panel-actions">
+                        <span class="tag">Identitas Proyek</span>
+                        <button type="button" class="btn-print" data-print-target="profil" data-print-title="Profil Pembuat & Arsitektur Sistem SIMPEG">Cetak</button>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>Profil Pembuat</h3>
+                        <p><strong>Nama Lengkap:</strong> Geby Rambu Awa</p>
+                        <p><strong>NIM:</strong> 248111064</p>
+                        <p><strong>Program Studi:</strong> Teknologi Informasi</p>
+                        <p><strong>Mata Kuliah:</strong> Cloud Computing</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Deskripsi Sistem &amp; Arsitektur Cloud</h3>
+                        <p>Aplikasi web kepegawaian kampus ini dibangun dengan <strong>HTML5</strong>, <strong>CSS3</strong>, dan <strong>JavaScript</strong>, dikelola melalui <strong>GitHub</strong>, dan dipublikasikan secara statis lewat <strong>GitHub Pages</strong>.</p>
+                        <p>Kendali admin (tambah/hapus pegawai, ubah status, persetujuan cuti, fitur cetak per bagian, serta backup/restore JSON) disimpan di <code>localStorage</code> browser; pada arsitektur cloud produksi penuh, data ini dapat dihubungkan ke basis data terpusat atau API cloud.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Tanda Tangan Cetak (Hanya muncul saat Print) -->
+            <div class="print-only-footer">
+                <p id="print-timestamp"></p>
+                <div class="print-signature">
+                    <p>Mengetahui,</p>
+                    <p><strong>Admin Kepegawaian (Geby Rambu Awa)</strong></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const PEGAWAI_KEY = "simpeg_kampus_pegawai_v2";
+        const CUTI_KEY = "simpeg_kampus_cuti_v1";
+
+        const dataAwalPegawai = [
+            {
+                id: 1,
+                nidn: "0812048801",
+                nama: "Odi Kase, M.Kom",
+                unit: "Teknologi Informasi",
+                jabatan: "Lektor (Dosen Tetap)",
+                status: "Aktif"
+            },
+            {
+                id: 2,
+                nidn: "0825099102",
+                nama: "Putry Gracia, S.Kom., M.Cs",
+                unit: "Pendidikan Informatika",
+                jabatan: "Asisten Ahli (Dosen Tetap)",
+                status: "Aktif"
+            },
+            {
+                id: 3,
+                nidn: "199403122020121004",
+                nama: "Pedro Ballu, S.E",
+                unit: "Bagian Akademik & Kemahasiswaan",
+                jabatan: "Staf Administrasi Akademik",
+                status: "Aktif"
+            },
+            {
+                id: 4,
+                nidn: "0804118703",
+                nama: "Geby Rambu Awa, M.Pd",
+                unit: " Keuangan ",
+                jabatan: "Lektor (Dosen Tetap)",
+                status: "Cuti"
+            },
+            {
+                id: 5,
+                nidn: "199807192022032001",
+                nama: "Andro Leba, A.Md.Kom",
+                unit: "Teknologi Informasi",
+                jabatan: "Pranata Komputer / Lab",
+                status: "Tugas Luar"
+            }
+        ];
+
+        const dataAwalCuti = [
+            {
+                id: 101,
+                nama: "Mario Riwu, S.Bns",
+                unit: "Bisnis Digital",
+                jenis: "Cuti Tahunan",
+                mulai: "2026-12-01",
+                selesai: "2026-12-04",
+                durasi: "4 Hari",
+                status: "Disetujui"
+            }
+        ];
+
+        function ambilPegawai() {
+            const raw = localStorage.getItem(PEGAWAI_KEY);
+            if (!raw) {
+                localStorage.setItem(PEGAWAI_KEY, JSON.stringify(dataAwalPegawai));
+                return [...dataAwalPegawai];
+            }
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return [...dataAwalPegawai];
+            }
+        }
+
+        function simpanPegawai(daftar) {
+            localStorage.setItem(PEGAWAI_KEY, JSON.stringify(daftar));
+        }
+
+        function ambilCuti() {
+            const raw = localStorage.getItem(CUTI_KEY);
+            if (!raw) {
+                localStorage.setItem(CUTI_KEY, JSON.stringify(dataAwalCuti));
+                return [...dataAwalCuti];
+            }
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return [...dataAwalCuti];
+            }
+        }
+
+        function simpanCuti(daftar) {
+            localStorage.setItem(CUTI_KEY, JSON.stringify(daftar));
+        }
+
+        function kelasStatus(status) {
+            if (status === "Aktif" || status === "Disetujui") return "aktif";
+            if (status === "Cuti" || status === "Menunggu") return "cuti";
+            return "tugas";
+        }
+
+        function renderPegawai() {
+            const semua = ambilPegawai();
+            const kataKunci = document.getElementById("cari-pegawai").value.trim().toLowerCase();
+            const statusFilter = document.getElementById("filter-status").value;
+
+            const tersaring = semua.filter((p) => {
+                const cocokTeks =
+                    !kataKunci ||
+                    p.nidn.toLowerCase().includes(kataKunci) ||
+                    p.nama.toLowerCase().includes(kataKunci) ||
+                    p.unit.toLowerCase().includes(kataKunci) ||
+                    p.jabatan.toLowerCase().includes(kataKunci);
+                const cocokStatus = statusFilter === "Semua" || p.status === statusFilter;
+                return cocokTeks && cocokStatus;
+            });
+
+            const tbody = document.getElementById("tbody-pegawai");
+            tbody.innerHTML = "";
+
+            if (tersaring.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-row">Tidak ada data pegawai yang cocok dengan filter atau pencarian.</td>
+                    </tr>
+                `;
+            } else {
+                tersaring.forEach((p) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${p.nidn}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.unit}</td>
+                        <td>${p.jabatan}</td>
+                        <td><span class="status ${kelasStatus(p.status)}">${p.status}</span></td>
+                        <td class="no-print">
+                            <select class="select-status-row" data-id="${p.id}" aria-label="Ubah status ${p.nama}">
+                                <option value="Aktif" ${p.status === "Aktif" ? "selected" : ""}>Aktif</option>
+                                <option value="Cuti" ${p.status === "Cuti" ? "selected" : ""}>Cuti</option>
+                                <option value="Tugas Luar" ${p.status === "Tugas Luar" ? "selected" : ""}>Tugas Luar</option>
+                            </select>
+                        </td>
+                        <td class="no-print">
+                            <button type="button" class="btn-hapus" data-id="${p.id}">Hapus</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const total = semua.length;
+            const aktif = semua.filter((p) => p.status === "Aktif").length;
+            const nonAktif = total - aktif;
+
+            document.getElementById("stat-total").textContent = total;
+            document.getElementById("stat-aktif").textContent = aktif;
+            document.getElementById("stat-nonaktif").textContent = nonAktif;
+        }
+
+        function hitungDurasiHari(mulaiStr, selesaiStr) {
+            if (!mulaiStr || !selesaiStr) return "0 Hari";
+            const tglMulai = new Date(mulaiStr + "T00:00:00");
+            const tglSelesai = new Date(selesaiStr + "T00:00:00");
+            const selisihMs = tglSelesai - tglMulai;
+            if (selisihMs < 0) return "Tidak valid";
+            const hari = Math.floor(selisihMs / (1000 * 60 * 60 * 24)) + 1;
+            return hari + " Hari";
+        }
+
+        function perbaruiPratinjauDurasi() {
+            const mulai = document.getElementById("tanggal-mulai").value;
+            const selesai = document.getElementById("tanggal-selesai").value;
+            document.getElementById("durasi-cuti").value = hitungDurasiHari(mulai, selesai);
+        }
+
+        function renderCuti() {
+            const daftar = ambilCuti();
+            const tbody = document.getElementById("tbody-cuti");
+            tbody.innerHTML = "";
+
+            if (daftar.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-row">Belum ada riwayat pengajuan cuti.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            daftar.forEach((c) => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${c.nama}</strong><br><small class="muted-sub">${c.unit}</small></td>
+                    <td>${c.jenis}</td>
+                    <td>${c.mulai} s.d. ${c.selesai}</td>
+                    <td>${c.durasi}</td>
+                    <td><span class="status ${kelasStatus(c.status)}">${c.status}</span></td>
+                    <td class="aksi-cell no-print">
+                        <button type="button" class="btn-setuju" data-id="${c.id}">Setujui</button>
+                        <button type="button" class="btn-tolak" data-id="${c.id}">Tolak</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* Logika Cetak Per Elemen & Cetak Semua */
+        function siapkanKopCetak(judulDokumen) {
+            const sekarang = new Date();
+            const waktuCetak = sekarang.toLocaleString("id-ID", {
+                dateStyle: "full",
+                timeStyle: "short"
+            });
+            document.getElementById("print-subtitle-doc").textContent =
+                judulDokumen + " • Dicetak: " + waktuCetak;
+            document.getElementById("print-timestamp").textContent =
+                "Tanggal Cetak: " + waktuCetak;
+        }
+
+        function cetakBagianTertentu(sectionId, judulDokumen) {
+            const semuaPanel = document.querySelectorAll("main section.panel");
+            semuaPanel.forEach((sec) => {
+                if (sec.id !== sectionId) {
+                    sec.classList.add("print-hidden-section");
+                } else {
+                    sec.classList.remove("print-hidden-section");
+                }
+            });
+
+            siapkanKopCetak(judulDokumen);
+            window.print();
+        }
+
+        function cetakSemuaBagian() {
+            document.querySelectorAll("main section.panel").forEach((sec) => {
+                sec.classList.remove("print-hidden-section");
+            });
+            siapkanKopCetak("Laporan Lengkap Sistem Informasi Kepegawaian Kampus");
+            window.print();
+        }
+
+        window.addEventListener("afterprint", function () {
+            document.querySelectorAll("main section.panel").forEach((sec) => {
+                sec.classList.remove("print-hidden-section");
+            });
+        });
+
+        document.querySelectorAll(".btn-print").forEach((btn) => {
+            btn.addEventListener("click", function () {
+                const targetId = this.getAttribute("data-print-target");
+                const judul = this.getAttribute("data-print-title") || "Laporan SIMPEG Kampus";
+                cetakBagianTertentu(targetId, judul);
+            });
+        });
+
+        document.getElementById("btn-print-all").addEventListener("click", cetakSemuaBagian);
+
+        /* Event Admin Pegawai */
+        document.getElementById("form-tambah-pegawai").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nidn = document.getElementById("nidn-nip").value.trim();
+            const nama = document.getElementById("nama-lengkap").value.trim();
+            const unit = document.getElementById("unit-prodi").value.trim();
+            const jabatan = document.getElementById("jabatan").value.trim();
+            const status = document.getElementById("status-pegawai").value;
+
+            if (!nidn || !nama || !unit || !jabatan) return;
+
+            const daftar = ambilPegawai();
+            daftar.push({
+                id: Date.now(),
+                nidn,
+                nama,
+                unit,
+                jabatan,
+                status
+            });
+            simpanPegawai(daftar);
+            renderPegawai();
+            this.reset();
+        });
+
+        document.getElementById("tbody-pegawai").addEventListener("change", function (e) {
+            if (!e.target.classList.contains("select-status-row")) return;
+            const idUbah = Number(e.target.getAttribute("data-id"));
+            const statusBaru = e.target.value;
+            const daftar = ambilPegawai().map((p) =>
+                p.id === idUbah ? { ...p, status: statusBaru } : p
+            );
+            simpanPegawai(daftar);
+            renderPegawai();
+        });
+
+        document.getElementById("tbody-pegawai").addEventListener("click", function (e) {
+            if (!e.target.classList.contains("btn-hapus")) return;
+            const idHapus = Number(e.target.getAttribute("data-id"));
+            const daftar = ambilPegawai().filter((p) => p.id !== idHapus);
+            simpanPegawai(daftar);
+            renderPegawai();
+        });
+
+        document.getElementById("cari-pegawai").addEventListener("input", renderPegawai);
+        document.getElementById("filter-status").addEventListener("change", renderPegawai);
+
+        /* Event Form & Persetujuan Cuti */
+        document.getElementById("tanggal-mulai").addEventListener("change", perbaruiPratinjauDurasi);
+        document.getElementById("tanggal-selesai").addEventListener("change", perbaruiPratinjauDurasi);
+
+        document.getElementById("form-cuti").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nama = document.getElementById("nama-pegawai").value.trim();
+            const unit = document.getElementById("unit-kerja").value.trim();
+            const jenis = document.getElementById("jenis-cuti").value;
+            const mulai = document.getElementById("tanggal-mulai").value;
+            const selesai = document.getElementById("tanggal-selesai").value;
+            const durasi = hitungDurasiHari(mulai, selesai);
+
+            if (durasi === "Tidak valid") {
+                alert("Tanggal selesai tidak boleh lebih awal dari tanggal mulai.");
+                return;
+            }
+
+            const daftar = ambilCuti();
+            daftar.unshift({
+                id: Date.now(),
+                nama,
+                unit,
+                jenis,
+                mulai,
+                selesai,
+                durasi,
+                status: "Menunggu"
+            });
+            simpanCuti(daftar);
+            renderCuti();
+            this.reset();
+            document.getElementById("durasi-cuti").value = "0 Hari";
+        });
+
+        document.getElementById("tbody-cuti").addEventListener("click", function (e) {
+            const isSetuju = e.target.classList.contains("btn-setuju");
+            const isTolak = e.target.classList.contains("btn-tolak");
+            if (!isSetuju && !isTolak) return;
+
+            const idCuti = Number(e.target.getAttribute("data-id"));
+            const statusBaru = isSetuju ? "Disetujui" : "Ditolak";
+            const daftar = ambilCuti().map((c) =>
+                c.id === idCuti ? { ...c, status: statusBaru } : c
+            );
+            simpanCuti(daftar);
+            renderCuti();
+        });
+
+        /* Export, Import & Reset JSON */
+        document.getElementById("btn-export-json").addEventListener("click", function () {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                pegawai: ambilPegawai(),
+                cuti: ambilCuti()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "simpeg-kampus-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("input-import-json").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (Array.isArray(parsed.pegawai)) {
+                        simpanPegawai(parsed.pegawai);
+                    }
+                    if (Array.isArray(parsed.cuti)) {
+                        simpanCuti(parsed.cuti);
+                    }
+                    renderPegawai();
+                    renderCuti();
+                    alert("Data JSON berhasil diimpor.");
+                } catch (err) {
+                    alert("File JSON tidak valid.");
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = "";
+        });
+
+        document.getElementById("btn-reset-data").addEventListener("click", function () {
+            simpanPegawai([...dataAwalPegawai]);
+            simpanCuti([...dataAwalCuti]);
+            document.getElementById("cari-pegawai").value = "";
+            document.getElementById("filter-status").value = "Semua";
+            renderPegawai();
+            renderCuti();
+        });
+
+        /* Penanda Navigasi Aktif Saat Scroll */
+        const navLinks = document.querySelectorAll("#sidebar-nav a");
+        const sections = document.querySelectorAll("main section[id]");
+
+        window.addEventListener("scroll", function () {
+            let currentId = "dashboard";
+            const scrollPos = window.scrollY + 140;
+
+            sections.forEach((sec) => {
+                if (sec.offsetTop <= scrollPos) {
+                    currentId = sec.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+            });
+        });
+
+        renderPegawai();
+        renderCuti();
+    </script>
+
+    <!-- ==========================================================
+         TAMBAHAN: Fitur Tambah / Edit / Hapus untuk tabel
+         Penggajian, Jadwal Kerja, dan Riwayat Jabatan.
+         Data awal diambil otomatis dari isi tabel di atas.
+         ========================================================== -->
+    <script>
+        (function () {
+            const esc = (s) =>
+                String(s).replace(/[&<>"']/g, (c) => ({
+                    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+                }[c]));
+            const parseRp = (s) => Number(String(s).replace(/\D/g, "")) || 0;
+            const formatRp = (n) => "Rp " + n.toLocaleString("id-ID");
+
+            const konfigurasi = [
+                {
+                    id: "penggajian",
+                    key: "simpeg_penggajian_v1",
+                    boldLast: true,
+                    fields: [
+                        { label: "Nama Pegawai", type: "text", ph: "" },
+                        { label: "Gaji Pokok (Rp)", type: "" },
+                        { label: "Tunjangan Jabatan (Rp)", type: "" },
+                        { label: "Potongan (Rp)", type: "" }
+                    ],
+                    // Total Diterima dihitung otomatis: gaji + tunjangan - potongan
+                    toRow: (v) => [
+                        v[0],
+                        formatRp(+v[1]),
+                        formatRp(+v[2]),
+                        formatRp(+v[3]),
+                        formatRp(+v[1] + +v[2] - +v[3])
+                    ],
+                    toForm: (r) => [r[0], parseRp(r[1]), parseRp(r[2]), parseRp(r[3])]
+                },
+                {
+                    id: "jadwal",
+                    key: "simpeg_jadwal_v1",
+                    fields: [
+                        { label: "Hari", type: "select", options: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"] },
+                        { label: "Waktu", type: "text", ph: "" },
+                        { label: "Pegawai", type: "text", ph: "" },
+                        { label: "Kegiatan / Mata Kuliah", type: "text", ph: "" },
+                        { label: "Ruang / Lokasi", type: "text", ph: "" }
+                    ]
+                },
+                {
+                    id: "riwayat",
+                    key: "simpeg_riwayat_v1",
+                    fields: [
+                        { label: "Nama Pegawai", type: "text", ph: "" },
+                        { label: "Pendidikan Terakhir", type: "text", ph: "" },
+                        { label: "Pangkat / Golongan", type: "text", ph: "" },
+                        { label: "Masa Kerja", type: "text", ph: "" }
+                    ]
+                }
+            ];
+
+            const fungsiReset = [];
+
+            konfigurasi.forEach((cfg) => {
+                const section = document.getElementById(cfg.id);
+                if (!section) return;
+                const table = section.querySelector("table");
+                const tbody = table.querySelector("tbody");
+                const tableWrap = section.querySelector(".table-wrap");
+
+                const toRow = cfg.toRow || ((v) => v);
+                const toForm = cfg.toForm || ((r) => r);
+
+                // Data awal diambil dari HTML yang sudah ada
+                const dataAwal = Array.from(tbody.querySelectorAll("tr")).map((tr) =>
+                    Array.from(tr.children).map((td) => td.textContent.trim())
+                );
+
+                let data;
+                try {
+                    const raw = localStorage.getItem(cfg.key);
+                    data = raw ? JSON.parse(raw) : dataAwal.map((r) => [...r]);
+                } catch (e) {
+                    data = dataAwal.map((r) => [...r]);
+                }
+                let indexEdit = -1;
+
+                const simpan = () => localStorage.setItem(cfg.key, JSON.stringify(data));
+
+                // Tambah kolom "Aksi Admin" di header tabel
+                const thAksi = document.createElement("th");
+                thAksi.className = "no-print";
+                thAksi.textContent = "Aksi Admin";
+                table.querySelector("thead tr").appendChild(thAksi);
+
+                // Bangun form
+                const form = document.createElement("form");
+                form.className = "admin-form";
+                form.innerHTML =
+                    `<div class="form-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">` +
+                    cfg.fields
+                        .map((f, i) => {
+                            const fid = `${cfg.id}-f${i}`;
+                            let input;
+                            if (f.type === "select") {
+                                input = `<select id="${fid}">${f.options
+                                    .map((o) => `<option value="${esc(o)}">${esc(o)}</option>`)
+                                    .join("")}</select>`;
+                            } else if (f.type === "rp") {
+                                input = `<input type="number" id="${fid}" min="0" step="1" placeholder="0" required>`;
+                            } else {
+                                input = `<input type="text" id="${fid}" placeholder="${esc(f.ph || "")}" required>`;
+                            }
+                            return `<div class="form-group"><label for="${fid}">${esc(f.label)}</label>${input}</div>`;
+                        })
+                        .join("") +
+                    `</div>
+                    <div class="admin-form-bottom">
+                        <span></span>
+                        <div class="aksi-cell">
+                            <button type="button" class="btn-secondary" data-batal hidden>Batal</button>
+                            <button type="submit" class="btn-submit" data-simpan>+ Tambah Data</button>
+                        </div>
+                    </div>`;
+                tableWrap.before(form);
+
+                const btnSimpan = form.querySelector("[data-simpan]");
+                const btnBatal = form.querySelector("[data-batal]");
+                const ambilInput = (i) => form.querySelector(`#${cfg.id}-f${i}`);
+
+                function keluarModeEdit() {
+                    indexEdit = -1;
+                    form.reset();
+                    btnSimpan.textContent = "+ Tambah Data";
+                    btnBatal.hidden = true;
+                }
+
+                function render() {
+                    tbody.innerHTML = "";
+                    if (data.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="${cfg.fields.length + (cfg.toRow ? 2 : 1)}" class="empty-row">Belum ada data. Tambahkan lewat form di atas.</td></tr>`;
+                        return;
+                    }
+                    data.forEach((row, i) => {
+                        const tr = document.createElement("tr");
+                        tr.innerHTML =
+                            row
+                                .map((cell, c) => {
+                                    const isi = esc(cell);
+                                    return c === row.length - 1 && cfg.boldLast
+                                        ? `<td><strong>${isi}</strong></td>`
+                                        : `<td>${isi}</td>`;
+                                })
+                                .join("") +
+                            `<td class="aksi-cell no-print">
+                                <button type="button" class="btn-edit" data-edit="${i}">Edit</button>
+                                <button type="button" class="btn-hapus" data-hapus="${i}">Hapus</button>
+                            </td>`;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const nilai = cfg.fields.map((f, i) => ambilInput(i).value.trim());
+                    const baris = toRow(nilai);
+                    if (indexEdit >= 0) {
+                        data[indexEdit] = baris;
+                    } else {
+                        data.push(baris);
+                    }
+                    simpan();
+                    render();
+                    keluarModeEdit();
+                });
+
+                btnBatal.addEventListener("click", keluarModeEdit);
+
+                tbody.addEventListener("click", (e) => {
+                    const tombolEdit = e.target.closest("[data-edit]");
+                    const tombolHapus = e.target.closest("[data-hapus]");
+
+                    if (tombolEdit) {
+                        indexEdit = Number(tombolEdit.dataset.edit);
+                        const nilaiForm = toForm(data[indexEdit]);
+                        cfg.fields.forEach((f, i) => {
+                            ambilInput(i).value = nilaiForm[i];
+                        });
+                        btnSimpan.textContent = "Simpan Perubahan";
+                        btnBatal.hidden = false;
+                        form.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+
+                    if (tombolHapus) {
+                        const i = Number(tombolHapus.dataset.hapus);
+                        if (!confirm("Hapus baris ini?")) return;
+                        data.splice(i, 1);
+                        simpan();
+                        render();
+                        keluarModeEdit();
+                    }
+                });
+
+                // Tombol "Reset Data Awal" di bagian atas ikut mengembalikan tabel ini
+                fungsiReset.push(() => {
+                    data = dataAwal.map((r) => [...r]);
+                    simpan();
+                    render();
+                    keluarModeEdit();
+                });
+
+                render();
+            });
+
+            const btnReset = document.getElementById("btn-reset-data");
+            if (btnReset) {
+                btnReset.addEventListener("click", () => fungsiReset.forEach((fn) => fungsiReset.forEach ? fn() : null));
+            }
+        })();
+    </script>
+</body>
+</html>
