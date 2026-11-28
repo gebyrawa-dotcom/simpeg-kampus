@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMPEG Kampus - Sistem Informasi Kepegawaian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigasi -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG</h2>
+                <p>Studi Kasus: Kepegawaian Kampus</p>
+            </div>
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#pegawai">Data Pegawai</a>
+                <a href="#kehadiran">Rekap Kehadiran</a>
+                <a href="#cuti">Pengajuan Cuti</a>
+                <a href="#penggajian">Penggajian</a>
+                <a href="#jadwal">Jadwal Kerja</a>
+                <a href="#riwayat">Riwayat Jabatan</a>
+                <a href="#pengumuman">Pengumuman</a>
+                <a href="#profil">Profil Pembuat</a>
+            </nav>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <header>
+                <div>
+                    <h1>Sistem Informasi Kepegawaian Kampus</h1>
+                    <p class="subtitle">Pengelolaan data dosen dan tenaga kependidikan (tendik)</p>
+                </div>
+                <div class="badge-role">Admin Kepegawaian</div>
+            </header>
+
+            <!-- Ringkasan Statistik -->
+            <section id="dashboard" class="cards">
+                <div class="card">
+                    <h3>Total Pegawai Kampus</h3>
+                    <p class="number">84</p>
+                    <span class="meta">56 Dosen Tetap &bull; 28 Tendik</span>
+                </div>
+                <div class="card">
+                    <h3>Hadir Hari Ini</h3>
+                    <p class="number">78</p>
+                    <span class="meta">92,8% tingkat kehadiran</span>
+                </div>
+                <div class="card">
+                    <h3>Izin / Cuti / Tugas Luar</h3>
+                    <p class="number">6</p>
+                    <span class="meta">4 Cuti &bull; 2 Penelitian</span>
+                </div>
+            </section>
+
+            <!-- Tabel Data Pegawai -->
+            <section id="pegawai" class="panel">
+                <div class="panel-header">
+                    <h2>Daftar Dosen &amp; Tenaga Kependidikan</h2>
+                    <span class="tag">Semester Ganjil</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIDN / NIP</th>
+                                <th>Nama Lengkap</th>
+                                <th>Unit / Program Studi</th>
+                                <th>Jabatan Fungsional / Peran</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0812048801</td>
+                                <td>Dr. Yohanes Manafe, M.Kom</td>
+                                <td>Teknologi Informasi</td>
+                                <td>Lektor (Dosen Tetap)</td>
+                                <td><span class="status aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>0825099102</td>
+                                <td>Maria Ndolu, S.Kom., M.Cs</td>
+                                <td>Sistem Informasi</td>
+                                <td>Asisten Ahli (Dosen Tetap)</td>
+                                <td><span class="status aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>199403122020121004</td>
+                                <td>Rudianto Haba, S.E</td>
+                                <td>Bagian Akademik &amp; Kemahasiswaan</td>
+                                <td>Staf Administrasi Akademik</td>
+                                <td><span class="status aktif">Aktif</span></td>
+                            </tr>
+                            <tr>
+                                <td>0804118703</td>
+                                <td>Clara Taloim, M.Pd</td>
+                                <td>Pendidikan Matematika</td>
+                                <td>Lektor (Dosen Tetap)</td>
+                                <td><span class="status cuti">Cuti</span></td>
+                            </tr>
+                            <tr>
+                                <td>199807192022032001</td>
+                                <td>Fajar Lakapu, A.Md.Kom</td>
+                                <td>UPT Teknologi Informasi</td>
+                                <td>Pranata Komputer / Lab</td>
+                                <td><span class="status tugas">Tugas Luar</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Rekap Kehadiran -->
+            <section id="kehadiran" class="panel">
+                <div class="panel-header">
+                    <h2>Rekap Kehadiran Bulanan</h2>
+                    <span class="tag">Periode Berjalan</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Hari Kerja</th>
+                                <th>Hadir</th>
+                                <th>Sakit / Izin</th>
+                                <th>Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Yohanes Manafe, M.Kom</td>
+                                <td>22 Hari</td>
+                                <td>22 Hari</td>
+                                <td>0 Hari</td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Maria Ndolu, S.Kom., M.Cs</td>
+                                <td>22 Hari</td>
+                                <td>21 Hari</td>
+                                <td>1 Hari</td>
+                                <td><strong>95,4%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Rudianto Haba, S.E</td>
+                                <td>22 Hari</td>
+                                <td>20 Hari</td>
+                                <td>2 Hari</td>
+                                <td><strong>90,9%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Form Pengajuan Cuti (HTML & CSS murni) -->
+            <section id="cuti" class="panel">
+                <div class="panel-header">
+                    <h2>Form Pengajuan Cuti Pegawai</h2>
+                    <span class="tag">Administrasi HR</span>
+                </div>
+                <form class="cuti-form" action="#" method="get">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nama-pegawai">Nama Pegawai</label>
+                            <input type="text" id="nama-pegawai" name="nama-pegawai" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unit-kerja">Unit / Program Studi</label>
+                            <input type="text" id="unit-kerja" name="unit-kerja" placeholder="Contoh: Teknologi Informasi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenis-cuti">Jenis Cuti</label>
+                            <select id="jenis-cuti" name="jenis-cuti">
+                                <option value="tahunan">Cuti Tahunan</option>
+                                <option value="sakit">Cuti Sakit</option>
+                                <option value="penting">Cuti Alasan Penting</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggal-mulai">Tanggal Mulai</label>
+                            <input type="date" id="tanggal-mulai" name="tanggal-mulai" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="keterangan">Alasan / Keterangan</label>
+                        <textarea id="keterangan" name="keterangan" rows="3" placeholder="Tuliskan alasan pengajuan cuti..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Pengajuan</button>
+                </form>
+            </section>
+
+            <!-- Rincian Gaji & Tunjangan Pegawai -->
+            <section id="penggajian" class="panel">
+                <div class="panel-header">
+                    <h2>Rincian Gaji &amp; Tunjangan</h2>
+                    <span class="tag">Bulan Berjalan</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Gaji Pokok</th>
+                                <th>Tunjangan Jabatan</th>
+                                <th>Potongan</th>
+                                <th>Total Diterima</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Yohanes Manafe, M.Kom</td>
+                                <td>Rp 4.500.000</td>
+                                <td>Rp 1.750.000</td>
+                                <td>Rp 250.000</td>
+                                <td><strong>Rp 6.000.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Maria Ndolu, S.Kom., M.Cs</td>
+                                <td>Rp 3.800.000</td>
+                                <td>Rp 1.200.000</td>
+                                <td>Rp 200.000</td>
+                                <td><strong>Rp 4.800.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Rudianto Haba, S.E</td>
+                                <td>Rp 3.200.000</td>
+                                <td>Rp 850.000</td>
+                                <td>Rp 150.000</td>
+                                <td><strong>Rp 3.900.000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Jadwal Mengajar & Shift Kerja -->
+            <section id="jadwal" class="panel">
+                <div class="panel-header">
+                    <h2>Jadwal Mengajar &amp; Shift Layanan</h2>
+                    <span class="tag">Senin &ndash; Jumat</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Pegawai</th>
+                                <th>Kegiatan / Mata Kuliah</th>
+                                <th>Ruang / Lokasi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Senin</td>
+                                <td>08:00 &ndash; 10:30</td>
+                                <td>Dr. Yohanes Manafe, M.Kom</td>
+                                <td>Pemrograman Mobile (Kelas B)</td>
+                                <td>Lab Komputer 1</td>
+                            </tr>
+                            <tr>
+                                <td>Selasa</td>
+                                <td>10:30 &ndash; 13:00</td>
+                                <td>Maria Ndolu, S.Kom., M.Cs</td>
+                                <td>Basis Data Lanjut</td>
+                                <td>Gedung Teknik R.204</td>
+                            </tr>
+                            <tr>
+                                <td>Rabu</td>
+                                <td>08:00 &ndash; 16:00</td>
+                                <td>Rudianto Haba, S.E</td>
+                                <td>Layanan KRS &amp; Surat Keterangan</td>
+                                <td>Loket Akademik</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Riwayat Jabatan & Pendidikan -->
+            <section id="riwayat" class="panel">
+                <div class="panel-header">
+                    <h2>Riwayat Pendidikan &amp; Jabatan</h2>
+                    <span class="tag">Arsip Kepegawaian</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Pendidikan Terakhir</th>
+                                <th>Pangkat / Golongan</th>
+                                <th>Masa Kerja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Yohanes Manafe, M.Kom</td>
+                                <td>S3 Ilmu Komputer</td>
+                                <td>Penata Tk. I / III.d</td>
+                                <td>8 Tahun</td>
+                            </tr>
+                            <tr>
+                                <td>Maria Ndolu, S.Kom., M.Cs</td>
+                                <td>S2 Ilmu Komputer</td>
+                                <td>Penata Muda Tk. I / III.b</td>
+                                <td>5 Tahun</td>
+                            </tr>
+                            <tr>
+                                <td>Rudianto Haba, S.E</td>
+                                <td>S1 Ekonomi</td>
+                                <td>Penata Muda / III.a</td>
+                                <td>4 Tahun</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pengumuman Internal Kepegawaian -->
+            <section id="pengumuman" class="panel">
+                <div class="panel-header">
+                    <h2>Pengumuman Internal</h2>
+                    <span class="tag">Informasi HR</span>
+                </div>
+                <div class="notice-list">
+                    <div class="notice-item">
+                        <span class="notice-date">05 Des 2026</span>
+                        <div>
+                            <h4>Batas Pengumpulan Laporan BKD &amp; Kinerja Semester</h4>
+                            <p>Seluruh dosen tetap dan tendik diharapkan melengkapi dokumen rekap kegiatan sebelum tanggal 5 Desember 2026.</p>
+                        </div>
+                    </div>
+                    <div class="notice-item">
+                        <span class="notice-date">12 Des 2026</span>
+                        <div>
+                            <h4>Jadwal Pengajuan Cuti Tahunan Akhir Tahun</h4>
+                            <p>Pengajuan cuti periode libur akhir tahun diproses maksimal 3 hari kerja melalui bagian kepegawaian.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profil Pembuat & Deskripsi Sistem -->
+            <section id="profil" class="panel info-grid">
+                <div class="info-box">
+                    <h2>Profil Pembuat</h2>
+                    <p><strong>Nama Lengkap:</strong> Geby Rambu Awa</p>
+                    <p><strong>NIM:</strong> 248111064</p>
+                    <p><strong>Program Studi:</strong> Teknologi Informasi</p>
+                    <p><strong>Mata Kuliah:</strong> Cloud Computing</p>
+                </div>
+                <div class="info-box">
+                    <h2>Deskripsi Sistem &amp; Server</h2>
+                    <p>Aplikasi web statis individu ini dibangun menggunakan <strong>HTML5</strong> dan <strong>CSS3</strong> untuk menampilkan informasi kepegawaian lingkungan kampus.</p>
+                    <p>Kode proyek dikelola melalui <strong>GitHub</strong> dan dipublikasikan menggunakan layanan <strong>GitHub Pages</strong>.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
