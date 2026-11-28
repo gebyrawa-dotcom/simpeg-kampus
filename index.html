@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIMPEG Kampus - Sistem Informasi Kepegawaian</title>
     <link rel="stylesheet" href="style.css">
-    <!-- TAMBAHAN: gaya tombol Edit -->
+    <!-- TAMBAHAN: gaya tombol Edit & halaman Login -->
     <style>
         .btn-edit {
             background-color: #fff0f5;
@@ -21,9 +21,108 @@
         .btn-edit:hover {
             background-color: #fde2ea;
         }
+
+        /* ---------- Halaman Login ---------- */
+        #login-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdf6ec 0%, #fde2ea 100%);
+        }
+        body.belum-login #login-screen {
+            display: flex;
+        }
+        body.belum-login .container {
+            display: none;
+        }
+        .login-card {
+            background-color: #fffdfa;
+            border: 1px solid #f0e0d0;
+            border-radius: 14px;
+            padding: 32px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 24px rgba(140, 53, 88, 0.15);
+        }
+        .login-card h1 {
+            font-size: 26px;
+            color: #8c3558;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .login-card .login-sub {
+            font-size: 13px;
+            color: #7a5565;
+            margin-bottom: 22px;
+        }
+        .login-card .form-group {
+            margin-bottom: 14px;
+        }
+        .login-card .btn-submit {
+            width: 100%;
+            margin-top: 6px;
+        }
+        .login-show {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #5e3d4b;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .login-error {
+            display: none;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        @media print {
+            #login-screen {
+                display: none !important;
+            }
+        }
     </style>
 </head>
-<body>
+<body class="belum-login">
+    <!-- TAMBAHAN: cek sesi login lebih awal agar tidak berkedip -->
+    <script>
+        if (sessionStorage.getItem("simpeg_login") === "1") {
+            document.body.classList.remove("belum-login");
+        }
+    </script>
+
+    <!-- TAMBAHAN: Layar Login -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>SIMPEG</h1>
+            <p class="login-sub">Sistem Informasi Kepegawaian Kampus. Silakan masuk sebagai admin.</p>
+            <div id="login-error" class="login-error">Username atau password salah.</div>
+            <form id="form-login" autocomplete="off">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <label class="login-show">
+                    <input type="checkbox" id="login-tampil"> Tampilkan password
+                </label>
+                <button type="submit" class="btn-submit">Masuk</button>
+            </form>
+        </div>
+    </div>
+
     <div class="container">
         <!-- Sidebar Navigasi -->
         <aside class="sidebar">
@@ -65,6 +164,7 @@
                     <label for="input-import-json" class="btn-secondary btn-file-label">Import JSON</label>
                     <input type="file" id="input-import-json" accept="application/json" hidden>
                     <button type="button" id="btn-reset-data" class="btn-secondary">Reset Data Awal</button>
+                    <button type="button" id="btn-logout" class="btn-secondary">Keluar</button>
                 </div>
             </header>
 
@@ -941,10 +1041,10 @@
                     // Total Diterima dihitung otomatis: gaji + tunjangan - potongan
                     toRow: (v) => [
                         v[0],
-                        formatRp(+v[1]),
-                        formatRp(+v[2]),
-                        formatRp(+v[3]),
-                        formatRp(+v[1] + +v[2] - +v[3])
+                        formatRp(parseRp(v[1])),
+                        formatRp(parseRp(v[2])),
+                        formatRp(parseRp(v[3])),
+                        formatRp(parseRp(v[1]) + parseRp(v[2]) - parseRp(v[3]))
                     ],
                     toForm: (r) => [r[0], parseRp(r[1]), parseRp(r[2]), parseRp(r[3])]
                 },
@@ -1126,8 +1226,57 @@
 
             const btnReset = document.getElementById("btn-reset-data");
             if (btnReset) {
-                btnReset.addEventListener("click", () => fungsiReset.forEach((fn) => fungsiReset.forEach ? fn() : null));
+                btnReset.addEventListener("click", () => fungsiReset.forEach((fn) => fn()));
             }
+        })();
+    </script>
+
+    <!-- ==========================================================
+         TAMBAHAN: Fitur Login & Logout
+         Ganti username / password di dua baris pertama di bawah.
+         ========================================================== -->
+    <script>
+        (function () {
+            const LOGIN_USERNAME = "admin";
+            const LOGIN_PASSWORD = "admin123";
+            const SESSION_KEY = "simpeg_login";
+
+            const formLogin = document.getElementById("form-login");
+            const inputUser = document.getElementById("login-username");
+            const inputPass = document.getElementById("login-password");
+            const pesanError = document.getElementById("login-error");
+            const cekTampil = document.getElementById("login-tampil");
+            const btnLogout = document.getElementById("btn-logout");
+
+            cekTampil.addEventListener("change", function () {
+                inputPass.type = this.checked ? "text" : "password";
+            });
+
+            formLogin.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const user = inputUser.value.trim();
+                const pass = inputPass.value;
+
+                if (user === LOGIN_USERNAME && pass === LOGIN_PASSWORD) {
+                    sessionStorage.setItem(SESSION_KEY, "1");
+                    pesanError.style.display = "none";
+                    formLogin.reset();
+                    inputPass.type = "password";
+                    document.body.classList.remove("belum-login");
+                    window.scrollTo(0, 0);
+                } else {
+                    pesanError.style.display = "block";
+                    inputPass.value = "";
+                    inputPass.focus();
+                }
+            });
+
+            btnLogout.addEventListener("click", function () {
+                if (!confirm("Yakin ingin keluar?")) return;
+                sessionStorage.removeItem(SESSION_KEY);
+                document.body.classList.add("belum-login");
+                inputUser.focus();
+            });
         })();
     </script>
 </body>
