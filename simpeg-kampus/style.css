@@ -229,6 +229,11 @@ tbody tr:hover {
     color: #075985;
 }
 
+.status.nonaktif {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
 /* Form Cuti */
 .cuti-form {
     display: flex;
@@ -347,6 +352,133 @@ tbody tr:hover {
     margin-bottom: 10px;
 }
 
+/* Login & Biodata */
+.auth-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-auth {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-auth:hover {
+    background-color: #1e40af;
+}
+
+.btn-auth.ghost {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 14px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-box h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.login-err {
+    color: #b91c1c;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.akun-demo {
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.akun-demo summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+
+.akun-demo table {
+    min-width: 420px;
+}
+
+.akun-demo th,
+.akun-demo td {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+/* Tambah Pegawai */
+.panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-box.lebar {
+    max-width: 640px;
+}
+
+.cek {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+#form-tambah .modal-actions {
+    justify-content: flex-end;
+}
+
+/* Kolom Biodata pada Tabel Data Pegawai */
+#pegawai table {
+    min-width: 1900px;
+}
+
+.kol-bio {
+    white-space: nowrap;
+}
+
 /* Responsif untuk Layar Kecil */
 @media (max-width: 900px) {
     .container {
@@ -371,5 +503,10 @@ tbody tr:hover {
     header {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .auth-bar,
+    .panel-actions {
+        flex-wrap: wrap;
     }
 }

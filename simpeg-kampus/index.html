@@ -56,11 +56,14 @@
                 </div>
             </section>
 
-            <!-- Tabel Data Pegawai -->
+            <!-- Tabel Data Pegawai (50 data Person) -->
             <section id="pegawai" class="panel">
                 <div class="panel-header">
                     <h2>Daftar Dosen &amp; Tenaga Kependidikan</h2>
-                    <span class="tag">Semester Ganjil</span>
+                    <div class="panel-actions">
+                        <span class="tag">Semester Ganjil</span>
+                        <button type="button" class="btn-auth" id="btn-tambah-pegawai">Tambah pegawai</button>
+                    </div>
                 </div>
                 <div class="table-wrap">
                     <table>
@@ -430,50 +433,24 @@
             </section>
 
             <!-- Rekap Kehadiran -->
-            <section id="kehadiran" class="panel">
-                <div class="panel-header">
-                    <h2>Rekap Kehadiran Bulanan</h2>
-                    <span class="tag">Periode Berjalan</span>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama Pegawai</th>
-                                <th>Hari Kerja</th>
-                                <th>Hadir</th>
-                                <th>Sakit / Izin</th>
-                                <th>Persentase</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Dr. Yohanes Manafe, M.Kom</td>
-                                <td>22 Hari</td>
-                                <td>22 Hari</td>
-                                <td>0 Hari</td>
-                                <td><strong>100%</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Maria Ndolu, S.Kom., M.Cs</td>
-                                <td>22 Hari</td>
-                                <td>21 Hari</td>
-                                <td>1 Hari</td>
-                                <td><strong>95,4%</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Rudianto Haba, S.E</td>
-                                <td>22 Hari</td>
-                                <td>20 Hari</td>
-                                <td>2 Hari</td>
-                                <td><strong>90,9%</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+<section id="kehadiran" class="panel">
+<div class="panel-header">
+<h2>Rekap Kehadiran Bulanan</h2>
+<span class="tag">Periode Berjalan</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nama Pegawai</th><th>Hari Kerja</th><th>Hadir</th><th>Sakit / Izin</th><th>Persentase</th></tr></thead>
+<tbody>
+<tr><td>Dr. Yohanes Manafe, M.Kom</td><td>22 Hari</td><td>22 Hari</td><td>0 Hari</td><td><strong>100%</strong></td></tr>
+<tr><td>Maria Ndolu, S.Kom., M.Cs</td><td>22 Hari</td><td>21 Hari</td><td>1 Hari</td><td><strong>95,4%</strong></td></tr>
+<tr><td>Rudianto Haba, S.E</td><td>22 Hari</td><td>20 Hari</td><td>2 Hari</td><td><strong>90,9%</strong></td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-            <!-- Form Pengajuan Cuti (HTML & CSS murni) -->
+            <!-- Form Pengajuan Cuti -->
             <section id="cuti" class="panel">
                 <div class="panel-header">
                     <h2>Form Pengajuan Cuti Pegawai</h2>
@@ -510,135 +487,61 @@
                 </form>
             </section>
 
-            <!-- Rincian Gaji & Tunjangan Pegawai -->
-            <section id="penggajian" class="panel">
-                <div class="panel-header">
-                    <h2>Rincian Gaji &amp; Tunjangan</h2>
-                    <span class="tag">Bulan Berjalan</span>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama Pegawai</th>
-                                <th>Gaji Pokok</th>
-                                <th>Tunjangan Jabatan</th>
-                                <th>Potongan</th>
-                                <th>Total Diterima</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Dr. Yohanes Manafe, M.Kom</td>
-                                <td>Rp 4.500.000</td>
-                                <td>Rp 1.750.000</td>
-                                <td>Rp 250.000</td>
-                                <td><strong>Rp 6.000.000</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Maria Ndolu, S.Kom., M.Cs</td>
-                                <td>Rp 3.800.000</td>
-                                <td>Rp 1.200.000</td>
-                                <td>Rp 200.000</td>
-                                <td><strong>Rp 4.800.000</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Rudianto Haba, S.E</td>
-                                <td>Rp 3.200.000</td>
-                                <td>Rp 850.000</td>
-                                <td>Rp 150.000</td>
-                                <td><strong>Rp 3.900.000</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            <!-- Rincian Gaji & Tunjangan -->
+<section id="penggajian" class="panel">
+<div class="panel-header">
+<h2>Rincian Gaji &amp; Tunjangan</h2>
+<span class="tag">Bulan Berjalan</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nama Pegawai</th><th>Gaji Pokok</th><th>Tunjangan Jabatan</th><th>Potongan</th><th>Total Diterima</th></tr></thead>
+<tbody>
+<tr><td>Dr. Yohanes Manafe, M.Kom</td><td>Rp 4.500.000</td><td>Rp 1.750.000</td><td>Rp 250.000</td><td><strong>Rp 6.000.000</strong></td></tr>
+<tr><td>Maria Ndolu, S.Kom., M.Cs</td><td>Rp 3.800.000</td><td>Rp 1.200.000</td><td>Rp 200.000</td><td><strong>Rp 4.800.000</strong></td></tr>
+<tr><td>Rudianto Haba, S.E</td><td>Rp 3.200.000</td><td>Rp 850.000</td><td>Rp 150.000</td><td><strong>Rp 3.900.000</strong></td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-            <!-- Jadwal Mengajar & Shift Kerja -->
-            <section id="jadwal" class="panel">
-                <div class="panel-header">
-                    <h2>Jadwal Mengajar &amp; Shift Layanan</h2>
-                    <span class="tag">Senin &ndash; Jumat</span>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Hari</th>
-                                <th>Waktu</th>
-                                <th>Pegawai</th>
-                                <th>Kegiatan / Mata Kuliah</th>
-                                <th>Ruang / Lokasi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Senin</td>
-                                <td>08:00 &ndash; 10:30</td>
-                                <td>Dr. Yohanes Manafe, M.Kom</td>
-                                <td>Pemrograman Mobile (Kelas B)</td>
-                                <td>Lab Komputer 1</td>
-                            </tr>
-                            <tr>
-                                <td>Selasa</td>
-                                <td>10:30 &ndash; 13:00</td>
-                                <td>Maria Ndolu, S.Kom., M.Cs</td>
-                                <td>Basis Data Lanjut</td>
-                                <td>Gedung Teknik R.204</td>
-                            </tr>
-                            <tr>
-                                <td>Rabu</td>
-                                <td>08:00 &ndash; 16:00</td>
-                                <td>Rudianto Haba, S.E</td>
-                                <td>Layanan KRS &amp; Surat Keterangan</td>
-                                <td>Loket Akademik</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            <!-- Jadwal Mengajar & Shift -->
+<section id="jadwal" class="panel">
+<div class="panel-header">
+<h2>Jadwal Mengajar &amp; Shift Layanan</h2>
+<span class="tag">Senin &ndash; Jumat</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Hari</th><th>Waktu</th><th>Pegawai</th><th>Kegiatan / Mata Kuliah</th><th>Ruang / Lokasi</th></tr></thead>
+<tbody>
+<tr><td>Senin</td><td>08:00 &ndash; 10:30</td><td>Dr. Yohanes Manafe, M.Kom</td><td>Pemrograman Mobile (Kelas B)</td><td>Lab Komputer 1</td></tr>
+<tr><td>Selasa</td><td>10:30 &ndash; 13:00</td><td>Maria Ndolu, S.Kom., M.Cs</td><td>Basis Data Lanjut</td><td>Gedung Teknik R.204</td></tr>
+<tr><td>Rabu</td><td>08:00 &ndash; 16:00</td><td>Rudianto Haba, S.E</td><td>Layanan KRS &amp; Surat Keterangan</td><td>Loket Akademik</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
             <!-- Riwayat Jabatan & Pendidikan -->
-            <section id="riwayat" class="panel">
-                <div class="panel-header">
-                    <h2>Riwayat Pendidikan &amp; Jabatan</h2>
-                    <span class="tag">Arsip Kepegawaian</span>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Nama Pegawai</th>
-                                <th>Pendidikan Terakhir</th>
-                                <th>Pangkat / Golongan</th>
-                                <th>Masa Kerja</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Dr. Yohanes Manafe, M.Kom</td>
-                                <td>S3 Ilmu Komputer</td>
-                                <td>Penata Tk. I / III.d</td>
-                                <td>8 Tahun</td>
-                            </tr>
-                            <tr>
-                                <td>Maria Ndolu, S.Kom., M.Cs</td>
-                                <td>S2 Ilmu Komputer</td>
-                                <td>Penata Muda Tk. I / III.b</td>
-                                <td>5 Tahun</td>
-                            </tr>
-                            <tr>
-                                <td>Rudianto Haba, S.E</td>
-                                <td>S1 Ekonomi</td>
-                                <td>Penata Muda / III.a</td>
-                                <td>4 Tahun</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+<section id="riwayat" class="panel">
+<div class="panel-header">
+<h2>Riwayat Pendidikan &amp; Jabatan</h2>
+<span class="tag">Arsip Kepegawaian</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nama Pegawai</th><th>Pendidikan Terakhir</th><th>Pangkat / Golongan</th><th>Masa Kerja</th></tr></thead>
+<tbody>
+<tr><td>Dr. Yohanes Manafe, M.Kom</td><td>S3 Ilmu Komputer</td><td>Penata Tk. I / III.d</td><td>8 Tahun</td></tr>
+<tr><td>Maria Ndolu, S.Kom., M.Cs</td><td>S2 Ilmu Komputer</td><td>Penata Muda Tk. I / III.b</td><td>5 Tahun</td></tr>
+<tr><td>Rudianto Haba, S.E</td><td>S1 Ekonomi</td><td>Penata Muda / III.a</td><td>4 Tahun</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-            <!-- Pengumuman Internal Kepegawaian -->
+            <!-- Pengumuman Internal -->
             <section id="pengumuman" class="panel">
                 <div class="panel-header">
                     <h2>Pengumuman Internal</h2>
@@ -673,11 +576,265 @@
                 </div>
                 <div class="info-box">
                     <h2>Deskripsi Sistem &amp; Server</h2>
-                    <p>Aplikasi web statis individu ini dibangun menggunakan <strong>HTML5</strong> dan <strong>CSS3</strong> untuk menampilkan informasi kepegawaian lingkungan kampus.</p>
+                    <p>Aplikasi web statis individu ini dibangun menggunakan <strong>HTML5</strong>, <strong>CSS3</strong>, dan <strong>JavaScript</strong> untuk menampilkan informasi kepegawaian lingkungan kampus.</p>
                     <p>Kode proyek dikelola melalui <strong>GitHub</strong> dan dipublikasikan menggunakan layanan <strong>GitHub Pages</strong>.</p>
                 </div>
             </section>
         </main>
     </div>
+
+    <!-- Login & Biodata: 50 akun, struktur data Person -->
+    <script>
+/* SIMPEG - Login & Biodata Pegawai (50 akun, struktur Person) */
+class Person {
+  constructor(o) { Object.assign(this, o); }
+  get umur() {
+    const t = new Date(), l = this.tanggalLahir;
+    let u = t.getFullYear() - l.getFullYear();
+    if (t < new Date(t.getFullYear(), l.getMonth(), l.getDate())) u--;
+    return u;
+  }
+  get tglLahirTeks() {
+    return this.tanggalLahir.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+}
+
+(function () {
+  const wanita = ['Maria','Clara','Elisabeth','Theresia','Katarina','Agnes','Christina','Stefania','Bernadeta',
+    'Yosefina','Cecilia','Roswita','Felisitas','Margaretha','Skolastika','Paula','Valentina','Lidwina','Veronika',
+    'Anastasya','Magdalena'];
+  const kota = ['Kupang','Atambua','Ruteng','Maumere','Ende','Soe','Kefamenanu','Waingapu','Larantuka','Labuan Bajo'];
+  const jalan = ['Jl. El Tari','Jl. Perintis Kemerdekaan','Jl. Timor Raya','Jl. W.J. Lalamentik','Jl. Sam Ratulangi',
+    'Jl. Adisucipto','Jl. Frans Seda','Jl. Palapa','Jl. Kenari','Jl. Veteran'];
+  const agama = ['Katolik','Katolik','Kristen Protestan','Katolik','Islam','Katolik','Kristen Protestan'];
+  const nikah = ['Menikah','Menikah','Belum Menikah','Menikah'];
+  const jtd = (s) => s.replace(/\s+/g, ' ').trim();
+
+  function tglDariId(id, i) {
+    let y, m, d;
+    if (id.length >= 18) { y = +id.slice(0,4); m = +id.slice(4,6); d = +id.slice(6,8); }
+    else { d = +id.slice(0,2); m = +id.slice(2,4); y = 1968 + (i * 7) % 30; }
+    if (m < 1 || m > 12) m = (i % 12) + 1;
+    d = Math.min(Math.max(d, 1), new Date(y, m, 0).getDate());
+    return new Date(y, m - 1, d);
+  }
+
+  // Bangun 50 Person dari tabel Data Pegawai (selalu sinkron dengan tampilan)
+  const daftar = [...document.querySelectorAll('#pegawai tbody tr')].map((tr, i) => {
+    const c = [...tr.children].map(td => jtd(td.textContent));
+    const id = c[0], nama = c[1], depan = nama.replace(/^(Prof\.|Dr\.|dr\.|Drs\.|Ir\.|Eng\.|\s)+/g, '').split(' ')[0];
+    const pend = /\bProf\.|\bDr\./.test(nama) ? 'S3' : /M\.|Sp\./.test(nama) ? 'S2' : /A\.Md/.test(nama) ? 'D3' : 'S1';
+    return new Person({
+      username: id,
+      password: 'simpeg' + id.slice(-4),
+      nip: id, nama, unit: c[2], jabatan: c[3], status: c[4],
+      jenisKelamin: wanita.includes(depan) ? 'Perempuan' : 'Laki-laki',
+      tempatLahir: kota[(i * 3) % kota.length],
+      tanggalLahir: tglDariId(id, i),
+      agama: agama[i % agama.length],
+      statusNikah: nikah[i % nikah.length],
+      alamat: `${jalan[(i * 7) % jalan.length]} No. ${10 + ((i * 13) % 90)}, Kupang, NTT`,
+      noHp: '0812' + String(30000000 + ((i + 1) * 7654321) % 69999999).padStart(8, '0'),
+      email: `${id.slice(-6)}@kampus.ac.id`,
+      pendidikan: pend
+    });
+  });
+  window.DAFTAR_PERSON = daftar;
+
+  // ---- UI (disuntikkan lewat JS agar tampilan utama tidak berubah) ----
+  const badge = document.querySelector('.badge-role');
+  const wrap = document.createElement('div');
+  wrap.className = 'auth-bar';
+  badge.parentNode.insertBefore(wrap, badge); wrap.appendChild(badge);
+  const btnLogin = Object.assign(document.createElement('button'), { className: 'btn-auth', textContent: 'Login' });
+  wrap.appendChild(btnLogin);
+
+  const navLink = Object.assign(document.createElement('a'), { href: '#biodata', textContent: 'Biodata Saya' });
+  navLink.style.display = 'none';
+  document.querySelector('.sidebar nav').insertBefore(navLink, document.querySelector('a[href="#profil"]'));
+
+  const sec = document.createElement('section');
+  sec.id = 'biodata'; sec.className = 'panel'; sec.style.display = 'none';
+  document.getElementById('profil').before(sec);
+
+  const modal = document.createElement('div');
+  modal.className = 'modal'; modal.hidden = true;
+  modal.innerHTML = `<div class="modal-box">
+    <h2>Login Pegawai</h2>
+    <form id="login-form" class="cuti-form">
+      <div class="form-group"><label for="lg-user">Username (NIDN / NIP)</label>
+        <input id="lg-user" autocomplete="off" required></div>
+      <div class="form-group"><label for="lg-pass">Password</label>
+        <input id="lg-pass" type="password" required></div>
+      <p id="lg-err" class="login-err"></p>
+      <div class="modal-actions"><button class="btn-submit" type="submit">Masuk</button>
+        <button class="btn-auth ghost" type="button" id="lg-close">Batal</button></div>
+    </form>
+    <details class="akun-demo"><summary>Daftar 50 akun demo</summary>
+      <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Username</th><th>Password</th></tr></thead><tbody>
+      ${daftar.map(p => `<tr><td>${p.nama}</td><td>${p.username}</td><td>${p.password}</td></tr>`).join('')}
+      </tbody></table></div></details></div>`;
+  document.body.appendChild(modal);
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[ch]));
+
+  function tampil(p) {
+    sec.innerHTML = `<div class="panel-header"><h2>Biodata Saya</h2><span class="tag">${esc(p.status)}</span></div>
+      <div class="table-wrap"><table><tbody>${[
+        ['NIDN / NIP', p.nip], ['Nama Lengkap', p.nama], ['Jenis Kelamin', p.jenisKelamin],
+        ['Tempat, Tanggal Lahir', p.tanggalLahir ? `${p.tempatLahir}, ${p.tglLahirTeks} (${p.umur} tahun)` : '-'],
+        ['Agama', p.agama], ['Status Pernikahan', p.statusNikah], ['Alamat', p.alamat],
+        ['No. HP', p.noHp], ['Email', p.email], ['Pendidikan Terakhir', p.pendidikan],
+        ['Unit / Program Studi', p.unit], ['Jabatan Fungsional / Peran', p.jabatan],
+        ...(p.statusKerja ? [['Status Kerja', p.statusKerja], ['Tanggal Masuk', p.tanggalMasukTeks], ['Gaji Pokok', p.gajiPokokTeks]] : [])
+      ].map(([k, v]) => `<tr><th style="width:34%">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function masuk(p) {
+    sessionStorage.setItem('simpeg_user', p.username);
+    tampil(p);
+    sec.style.display = ''; navLink.style.display = '';
+    badge.textContent = p.nama;
+    btnLogin.textContent = 'Logout';
+    modal.hidden = true;
+    location.hash = '#biodata';
+  }
+  function keluar() {
+    sessionStorage.removeItem('simpeg_user');
+    sec.style.display = 'none'; navLink.style.display = 'none';
+    badge.textContent = 'Admin Kepegawaian';
+    btnLogin.textContent = 'Login';
+    location.hash = '#dashboard';
+  }
+
+  btnLogin.onclick = () => sessionStorage.getItem('simpeg_user') ? keluar() : (modal.hidden = false);
+  document.getElementById('lg-close').onclick = () => (modal.hidden = true);
+  modal.onclick = (e) => { if (e.target === modal) modal.hidden = true; };
+  document.getElementById('login-form').onsubmit = (e) => {
+    e.preventDefault();
+    const u = document.getElementById('lg-user').value.trim(), pw = document.getElementById('lg-pass').value;
+    const p = daftar.find(x => x.username === u && x.password === pw);
+    if (p) { document.getElementById('lg-err').textContent = ''; e.target.reset(); masuk(p); }
+    else document.getElementById('lg-err').textContent = 'Username atau password salah.';
+  };
+
+  const sesi = sessionStorage.getItem('simpeg_user');
+  const aktif = daftar.find(x => x.username === sesi);
+  if (aktif) masuk(aktif);
+})();
+
+    </script>
+    <!-- Kolom biodata pada tabel Data Pegawai -->
+    <script>
+function lengkapiKolom() {
+  const tabel = document.querySelector('#pegawai table');
+  const head = tabel.querySelector('thead tr');
+  if (!head.querySelector('.kol-bio')) {
+    ['Jenis Kelamin', 'Tempat Lahir', 'Tanggal Lahir', 'Agama', 'Status Pernikahan', 'No. HP', 'Pendidikan Terakhir', 'Alamat']
+      .forEach(j => { const th = document.createElement('th'); th.className = 'kol-bio'; th.textContent = j; head.appendChild(th); });
+  }
+  const peta = new Map(DAFTAR_PERSON.map(p => [p.nip, p]));
+  tabel.querySelectorAll('tbody tr').forEach(tr => {
+    if (tr.querySelector('.kol-bio')) return;
+    const p = peta.get(tr.children[0].textContent.trim());
+    if (!p) return;
+    [p.jenisKelamin, p.tempatLahir, p.tanggalLahir ? p.tglLahirTeks : '-', p.agama, p.statusNikah, p.noHp, p.pendidikan, p.alamat]
+      .forEach(v => { const td = document.createElement('td'); td.className = 'kol-bio'; td.textContent = v; tr.appendChild(td); });
+  });
+}
+lengkapiKolom();
+    </script>
+    <!-- Tambah Pegawai -->
+    <div class="modal" id="modal-tambah" hidden>
+        <div class="modal-box lebar">
+            <h2>Tambah pegawai</h2>
+            <form id="form-tambah" class="cuti-form">
+                <div class="form-grid">
+                    <div class="form-group"><label for="tp-nip">NIDN / NIP</label><input id="tp-nip" autocomplete="off" required></div>
+                    <div class="form-group"><label for="tp-nama">Nama lengkap</label><input id="tp-nama" required></div>
+                    <div class="form-group"><label for="tp-jabatan">Jabatan</label><input id="tp-jabatan" placeholder="mis. Dosen Tetap" required></div>
+                    <div class="form-group"><label for="tp-bagian">Unit / Program Studi</label><input id="tp-bagian" placeholder="mis. Teknologi Informasi" required></div>
+                    <div class="form-group"><label for="tp-status">Status kerja</label>
+                        <select id="tp-status"><option>Tetap</option><option>Kontrak</option><option>Honorer</option></select></div>
+                    <div class="form-group"><label for="tp-masuk">Tanggal masuk</label><input type="date" id="tp-masuk" required></div>
+                    <div class="form-group"><label for="tp-email">Email (untuk pendaftaran akun pegawai)</label><input type="email" id="tp-email" required></div>
+                    <div class="form-group"><label for="tp-gaji">Gaji pokok (Rp)</label><input type="number" id="tp-gaji" min="0" value="0" required></div>
+                    <div class="form-group"><label for="tp-jk">Jenis kelamin</label><select id="tp-jk"><option>Laki-laki</option><option>Perempuan</option></select></div>
+                    <div class="form-group"><label for="tp-tempat">Tempat lahir</label><input type="text" id="tp-tempat" placeholder="mis. Kupang" required></div>
+                    <div class="form-group"><label for="tp-lahir">Tanggal lahir</label><input type="date" id="tp-lahir" required></div>
+                    <div class="form-group"><label for="tp-agama">Agama</label><select id="tp-agama"><option>Katolik</option><option>Kristen Protestan</option><option>Islam</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select></div>
+                    <div class="form-group"><label for="tp-nikah">Status pernikahan</label><select id="tp-nikah"><option>Belum Menikah</option><option>Menikah</option><option>Cerai</option></select></div>
+                    <div class="form-group"><label for="tp-hp">No. HP</label><input type="tel" id="tp-hp" placeholder="mis. 081234567890" required></div>
+                    <div class="form-group"><label for="tp-pend">Pendidikan terakhir</label><select id="tp-pend"><option>D3</option><option>S1</option><option>S2</option><option>S3</option></select></div>
+                    <div class="form-group"><label for="tp-alamat">Alamat</label><input type="text" id="tp-alamat" placeholder="Jalan, nomor, kota" required></div>
+                </div>
+                <label class="cek"><input type="checkbox" id="tp-aktif" checked> Pegawai aktif</label>
+                <p id="tp-err" class="login-err"></p>
+                <div class="modal-actions">
+                    <button class="btn-auth ghost" type="button" id="tp-batal">Batal</button>
+                    <button class="btn-submit" type="submit">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+(function () {
+  const KEY = 'simpeg_pegawai_tambahan';
+  const modal = document.getElementById('modal-tambah'), form = document.getElementById('form-tambah');
+  const err = document.getElementById('tp-err'), tbody = document.querySelector('#pegawai tbody');
+  const baca = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const tulis = (a) => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
+
+  function tambah(d) {
+    const tr = document.createElement('tr');
+    [d.nip, d.nama, d.bagian, d.jabatan].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    const td = document.createElement('td'), sp = document.createElement('span');
+    sp.className = 'status ' + (d.aktif ? 'aktif' : 'nonaktif');
+    sp.textContent = d.aktif ? 'Aktif' : 'Nonaktif';
+    td.appendChild(sp); tr.appendChild(td); tbody.appendChild(tr);
+    const password = 'simpeg' + d.nip.slice(-4);
+    DAFTAR_PERSON.push(new Person({
+      username: d.nip, password, nip: d.nip, nama: d.nama, unit: d.bagian, jabatan: d.jabatan, status: sp.textContent,
+      jenisKelamin: d.jk || '-', tempatLahir: d.tempat || '-', tanggalLahir: d.lahir ? new Date(d.lahir + 'T00:00') : null,
+      agama: d.agama || '-', statusNikah: d.nikah || '-', alamat: d.alamat || '-', noHp: d.hp || '-',
+      email: d.email, pendidikan: d.pend || '-', statusKerja: d.statusKerja,
+      tanggalMasukTeks: new Date(d.masuk + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+      gajiPokokTeks: 'Rp ' + Number(d.gaji).toLocaleString('id-ID')
+    }));
+    const akun = document.querySelector('.akun-demo tbody');
+    if (akun) { const r = document.createElement('tr'); [d.nama, d.nip, password].forEach(v => { const c = document.createElement('td'); c.textContent = v; r.appendChild(c); }); akun.appendChild(r); }
+    return { tr, password };
+  }
+
+  baca().forEach(tambah);
+  lengkapiKolom();
+
+  document.getElementById('btn-tambah-pegawai').onclick = () => {
+    form.reset(); err.textContent = '';
+    document.getElementById('tp-masuk').value = new Date().toISOString().slice(0, 10);
+    modal.hidden = false;
+  };
+  document.getElementById('tp-batal').onclick = () => (modal.hidden = true);
+  modal.onclick = (e) => { if (e.target === modal) modal.hidden = true; };
+
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const d = { nip: v('tp-nip'), nama: v('tp-nama'), jabatan: v('tp-jabatan'), bagian: v('tp-bagian'),
+      statusKerja: v('tp-status'), masuk: v('tp-masuk'), email: v('tp-email'), gaji: v('tp-gaji'),
+      jk: v('tp-jk'), tempat: v('tp-tempat'), lahir: v('tp-lahir'), agama: v('tp-agama'), nikah: v('tp-nikah'),
+      hp: v('tp-hp'), pend: v('tp-pend'), alamat: v('tp-alamat'),
+      aktif: document.getElementById('tp-aktif').checked };
+    if (DAFTAR_PERSON.some(p => p.nip === d.nip)) { err.textContent = 'NIP sudah terdaftar.'; return; }
+    const { tr, password } = tambah(d);
+    lengkapiKolom();
+    const a = baca(); a.push(d); tulis(a);
+    modal.hidden = true;
+    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alert('Pegawai ditambahkan.\nAkun login -> Username: ' + d.nip + ' | Password: ' + password);
+  };
+})();
+    </script>
 </body>
 </html>
